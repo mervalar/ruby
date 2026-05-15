@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title><%= content_for(:title) || "War Room — Arcane Tales" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Lato:wght@300;400;600&display=swap" rel="stylesheet">
+    <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body class="rpg-body">
+    <nav class="rpg-nav">
+      <div class="nav-brand">
+        <%= link_to "✦ Arcane Tales", root_path, class: "nav-logo" %>
+        <span style="font-family: var(--font-ui); font-size: 0.72rem; background: var(--gold-light); color: #7a5c00; padding: 0.15rem 0.5rem; border-radius: 20px; margin-left: 0.5rem; font-weight: 700; letter-spacing: 0.05em;">WAR ROOM</span>
+      </div>
+      <div class="nav-links">
+        <%= link_to "⚑ Game World", root_path, class: "nav-link" %>
+        <div class="nav-user">
+          <span class="nav-username"><%= current_user.email.split("@").first %></span>
+          <%= link_to "Leave", destroy_user_session_path, data: { turbo_method: :delete }, class: "nav-link nav-link--sm" %>
+        </div>
+      </div>
+    </nav>
+
+    <% if notice %>
+      <div class="flash flash--notice"><%= notice %></div>
+    <% end %>
+    <% if alert %>
+      <div class="flash flash--alert"><%= alert %></div>
+    <% end %>
+
+    <div class="admin-layout">
+      <aside class="admin-sidebar">
+        <div class="admin-sidebar__title">Game Master</div>
+        <%= link_to "⊞ Dashboard", admin_root_path, class: "admin-nav-link" %>
+        <%= link_to "🗺 Quests", admin_quests_path, class: "admin-nav-link" %>
+        <%= link_to "⚔ Equipment", admin_equipment_index_path, class: "admin-nav-link" %>
+        <%= link_to "👹 NPCs", admin_npcs_path, class: "admin-nav-link" %>
+        <%= link_to "👥 Players", admin_users_path, class: "admin-nav-link" %>
+      </aside>
+
+      <div class="admin-content">
+        <%= yield %>
+      </div>
+    </div>
+  </body>
+</html>

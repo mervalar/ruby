@@ -1,0 +1,48 @@
+<% content_for :title, "My Heroes" %>
+
+<div class="page-container fade-in">
+  <div class="flex-between mb-3">
+    <div class="page-header" style="text-align: left; margin-bottom: 0;">
+      <p class="page-header__eyebrow">Your Heroes</p>
+      <h1 class="page-header__title">Choose a Character</h1>
+    </div>
+    <%= link_to "＋ New Character", new_character_path, class: "btn btn--gold" %>
+  </div>
+
+  <% if @characters.any? %>
+    <div class="grid-3">
+      <% @characters.each do |char| %>
+        <div class="card">
+          <div style="text-align: center; font-size: 2.5rem; margin-bottom: 0.75rem;">🧝</div>
+          <h2 class="card__title text-center"><%= char.name %></h2>
+          <p class="card__subtitle text-center mb-2">Level <%= char.level %></p>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-bottom: 1rem;">
+            <div class="stat-card">
+              <div class="stat-card__label">HP</div>
+              <div class="stat-card__value" style="font-size: 1.4rem;"><%= char.total_hp %></div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-card__label">Strength</div>
+              <div class="stat-card__value" style="font-size: 1.4rem;"><%= char.total_strength %></div>
+            </div>
+          </div>
+
+          <div class="btn-group">
+            <%= link_to "Play", dashboard_character_path(char), class: "btn btn--primary" %>
+            <%= link_to "Edit", edit_character_path(char), class: "btn btn--ghost" %>
+            <%= link_to "Delete", character_path(char), data: { turbo_method: :delete, turbo_confirm: "Delete #{char.name}?" }, class: "btn btn--danger" %>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  <% else %>
+    <div class="card text-center" style="padding: 3rem;">
+      <div style="font-size: 3rem; margin-bottom: 1rem;">🧝</div>
+      <p style="color: var(--text-mid);">No heroes yet. Create your first character to begin your adventure!</p>
+      <div class="mt-2">
+        <%= link_to "✦ Create a Hero", new_character_path, class: "btn btn--gold" %>
+      </div>
+    </div>
+  <% end %>
+</div>

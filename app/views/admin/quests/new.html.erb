@@ -1,0 +1,23 @@
+<% content_for :title, "New Quest" %>
+<h1 style="font-family: var(--font-title); color: var(--brown); margin-bottom: 1.5rem;">✦ Create Quest</h1>
+
+<div class="card" style="max-width: 560px;">
+  <%= form_with model: [:admin, @quest] do |f| %>
+    <div class="form-group">
+      <%= f.label :name, "Quest Name" %>
+      <%= f.text_field :name, placeholder: "The Dragon's Lair..." %>
+    </div>
+    <div class="form-group">
+      <%= f.label :description, "Description" %>
+      <%= f.text_area :description, placeholder: "Describe the quest lore..." %>
+    </div>
+    <div class="form-check">
+      <%= f.check_box :is_active %>
+      <%= f.label :is_active, "Active (visible to players)" %>
+    </div>
+    <div class="btn-group">
+      <%= f.submit "Create Quest", class: "btn btn--gold" %>
+      <%= link_to "Cancel", admin_quests_path, class: "btn btn--ghost" %>
+    </div>
+  <% end %>
+</div>

@@ -1,0 +1,36 @@
+<% content_for :title, "Players" %>
+
+<h1 style="font-family: var(--font-title); color: var(--brown); margin-bottom: 1.5rem;">👥 Players</h1>
+
+<table class="rpg-table">
+  <thead>
+    <tr>
+      <th>Email</th>
+      <th>Role</th>
+      <th>Heroes</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @users.each do |user| %>
+      <tr>
+        <td><%= user.email %></td>
+        <td>
+          <% if user.master? %>
+            <span class="badge badge--gold">Game Master</span>
+          <% else %>
+            <span class="badge badge--purple">Player</span>
+          <% end %>
+        </td>
+        <td><%= user.characters.count %></td>
+        <td>
+          <% unless user == current_user %>
+            <%= form_with url: admin_user_path(user), method: :patch do |f| %>
+              <%= f.select :role, [["Player", 0], ["Game Master", 1]], {}, onchange: "this.form.submit()", class: "" %>
+            <% end %>
+          <% end %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

@@ -1,0 +1,44 @@
+<% content_for :title, "Edit #{@character.name}" %>
+
+<div class="page-container--narrow fade-in">
+  <div class="page-header">
+    <p class="page-header__eyebrow">Edit Hero</p>
+    <h1 class="page-header__title"><%= @character.name %></h1>
+    <div class="page-header__divider"></div>
+  </div>
+
+  <div class="card card--parchment">
+    <%= form_with model: @character do |f| %>
+      <div class="form-group">
+        <%= f.label :name, "Hero Name" %>
+        <%= f.text_field :name %>
+      </div>
+      <div class="btn-group">
+        <%= f.submit "Save Changes", class: "btn btn--gold" %>
+        <%= link_to "Cancel", dashboard_character_path(@character), class: "btn btn--ghost" %>
+      </div>
+    <% end %>
+  </div>
+
+  <!-- Distribute stat points (simplified — always show for now) -->
+  <div class="section-divider mt-4">Distribute Points</div>
+  <div class="card">
+    <p style="color: var(--text-mid); margin-bottom: 1rem; font-size: 0.95rem;">
+      Spend your bonus points on HP or Strength. Each point adds 1 to the chosen stat.
+    </p>
+    <%= form_with url: distribute_points_character_path(@character), method: :patch do |f| %>
+      <div class="grid-2" style="gap: 1rem; margin-bottom: 1rem;">
+        <div class="form-group">
+          <%= label_tag :hp_points, "❤ HP Points" %>
+          <%= number_field_tag :hp_points, 0, min: 0, max: 10, class: "" %>
+        </div>
+        <div class="form-group">
+          <%= label_tag :strength_points, "⚔ Strength Points" %>
+          <%= number_field_tag :strength_points, 0, min: 0, max: 10 %>
+        </div>
+      </div>
+      <p style="font-size: 0.82rem; color: var(--text-light); margin-bottom: 0.75rem;">Max 10 points total per distribution.</p>
+      <%= submit_tag "Distribute", class: "btn btn--primary" %>
+    <% end %>
+  </div>
+</div>

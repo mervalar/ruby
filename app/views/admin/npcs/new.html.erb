@@ -1,0 +1,37 @@
+<% content_for :title, "New NPC" %>
+<h1 style="font-family: var(--font-title); color: var(--brown); margin-bottom: 1.5rem;">👹 Create NPC</h1>
+
+<div class="card" style="max-width: 560px;">
+  <%= form_with model: [:admin, @npc] do |f| %>
+    <div class="form-group">
+      <%= f.label :name, "NPC Name" %>
+      <%= f.text_field :name, placeholder: "The Dark Sorcerer..." %>
+    </div>
+    <div class="grid-2">
+      <div class="form-group">
+        <%= f.label :hp, "❤ HP" %>
+        <%= f.number_field :hp, min: 1, value: 20 %>
+      </div>
+      <div class="form-group">
+        <%= f.label :strength, "⚔ Strength" %>
+        <%= f.number_field :strength, min: 1, value: 5 %>
+      </div>
+    </div>
+    <div class="form-group">
+      <%= f.label :description, "Description" %>
+      <%= f.text_area :description, placeholder: "Describe the NPC..." %>
+    </div>
+    <div class="form-group">
+      <%= f.label :avatar_url, "Avatar URL (optional)" %>
+      <%= f.text_field :avatar_url, placeholder: "https://..." %>
+    </div>
+    <div class="form-group">
+      <%= f.label :quest_step_id, "Assign to Quest Step" %>
+      <%= f.select :quest_step_id, @quest_steps.map { |s| ["Step #{s.order_number}: #{s.description.truncate(40)} (#{s.quest.name})", s.id] }, include_blank: "— Select step —" %>
+    </div>
+    <div class="btn-group">
+      <%= f.submit "Create NPC", class: "btn btn--gold" %>
+      <%= link_to "Cancel", admin_npcs_path, class: "btn btn--ghost" %>
+    </div>
+  <% end %>
+</div>

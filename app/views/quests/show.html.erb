@@ -1,0 +1,27 @@
+<% content_for :title, @quest.name %>
+
+<div class="page-container--narrow fade-in">
+  <div class="page-header">
+    <p class="page-header__eyebrow">Quest Details</p>
+    <h1 class="page-header__title"><%= @quest.name %></h1>
+    <div class="page-header__divider"></div>
+  </div>
+
+  <div class="card card--parchment mb-3">
+    <p style="font-size: 1.05rem; color: var(--text-mid); line-height: 1.75;"><%= @quest.description %></p>
+  </div>
+
+  <p style="font-family: var(--font-ui); font-size: 0.82rem; color: var(--text-light); margin-bottom: 1.5rem;">
+    <%= @quest.quest_steps.count %> steps · Rewards XP and equipment
+  </p>
+
+  <% if @character_quest %>
+    <% if @character_quest.status == "completed" %>
+      <span class="badge badge--green">✓ Quest Completed</span>
+    <% else %>
+      <%= link_to "▶ Continue Quest", step_character_quest_path(@character_quest), class: "btn btn--primary btn--lg" %>
+    <% end %>
+  <% else %>
+    <%= button_to "⚑ Start This Quest", start_quest_path(@quest, character_id: @character.id), method: :post, class: "btn btn--gold btn--lg" %>
+  <% end %>
+</div>

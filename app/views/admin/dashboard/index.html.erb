@@ -1,0 +1,65 @@
+<% content_for :title, "War Room — Dashboard" %>
+
+<div class="page-header" style="text-align: left;">
+  <p class="page-header__eyebrow">Game Master</p>
+  <h1 class="page-header__title">War Room</h1>
+  <div class="page-header__divider" style="margin-left: 0;"></div>
+</div>
+
+<!-- Stats overview -->
+<div class="grid-4 mb-4" style="margin-top: 1.5rem;">
+  <div class="stat-card">
+    <div class="stat-card__label">🗺 Quests</div>
+    <div class="stat-card__value"><%= @quests_count %></div>
+    <div class="stat-card__sub"><%= link_to "Manage", admin_quests_path, style: "color: var(--gold);" %></div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-card__label">🧝 Heroes</div>
+    <div class="stat-card__value"><%= @characters_count %></div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-card__label">⚔ Equipment</div>
+    <div class="stat-card__value"><%= @equipment_count %></div>
+    <div class="stat-card__sub"><%= link_to "Manage", admin_equipment_index_path, style: "color: var(--gold);" %></div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-card__label">👥 Users</div>
+    <div class="stat-card__value"><%= @users_count %></div>
+  </div>
+</div>
+
+<!-- Active quests in real time -->
+<h2 style="font-family: var(--font-title); font-size: 1.3rem; color: var(--brown); margin-bottom: 1rem;">⚑ Active Adventures</h2>
+
+<% if @active_quests.any? %>
+  <table class="rpg-table">
+    <thead>
+      <tr>
+        <th>Hero</th>
+        <th>Quest</th>
+        <th>Progress</th>
+        <th>Player</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @active_quests.each do |cq| %>
+        <tr>
+          <td><strong><%= cq.character.name %></strong></td>
+          <td><%= cq.quest.name %></td>
+          <td>
+            Step <%= cq.current_step %> / <%= cq.quest.quest_steps.count %>
+            <div class="stat-bar" style="margin-top: 0.25rem; width: 120px;">
+              <% pct = (cq.current_step.to_f / [cq.quest.quest_steps.count, 1].max * 100).round %>
+              <div class="stat-bar__fill stat-bar__fill--xp" style="width: <%= pct %>%;"></div>
+            </div>
+          </td>
+          <td style="color: var(--text-light); font-size: 0.88rem;"><%= cq.character.user.email %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% else %>
+  <div class="card text-center" style="padding: 2rem;">
+    <p style="color: var(--text-light);">No adventures in progress at the moment.</p>
+  </div>
+<% end %>

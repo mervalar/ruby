@@ -1,0 +1,40 @@
+<% content_for :title, "Manage Equipment" %>
+
+<div class="flex-between mb-3">
+  <h1 style="font-family: var(--font-title); color: var(--brown);">⚔ Equipment</h1>
+  <%= link_to "＋ New Item", new_admin_equipment_path, class: "btn btn--gold" %>
+</div>
+
+<table class="rpg-table">
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Type</th>
+      <th>HP</th>
+      <th>Strength</th>
+      <th>XP Bonus</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @equipment.each do |item| %>
+      <tr>
+        <td><strong><%= item.name %></strong></td>
+        <td>
+          <span class="badge <%= item.item_type == 'hat' ? 'badge--purple' : item.item_type == 'weapon' ? 'badge--gold' : 'badge--rose' %>">
+            <%= item.item_type %>
+          </span>
+        </td>
+        <td><%= item.hp_bonus >= 0 ? "+#{item.hp_bonus}" : item.hp_bonus %></td>
+        <td><%= item.strength_bonus >= 0 ? "+#{item.strength_bonus}" : item.strength_bonus %></td>
+        <td>+<%= item.xp_bonus %>%</td>
+        <td>
+          <div class="btn-group">
+            <%= link_to "Edit", edit_admin_equipment_path(item), class: "btn btn--ghost" %>
+            <%= link_to "Delete", admin_equipment_path(item), data: { turbo_method: :delete, turbo_confirm: "Delete item?" }, class: "btn btn--danger" %>
+          </div>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

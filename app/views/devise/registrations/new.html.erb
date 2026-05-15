@@ -1,0 +1,42 @@
+<% content_for :title, "Create Account" %>
+
+<div style="min-height: calc(100vh - 64px); display: flex; align-items: center; justify-content: center; padding: 2rem;">
+  <div style="width: 100%; max-width: 420px;">
+    <div class="page-header">
+      <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">⚔️</div>
+      <h1 class="page-header__title">Begin Your Legend</h1>
+      <p class="page-header__subtitle">Create your account to start adventuring</p>
+      <div class="page-header__divider"></div>
+    </div>
+
+    <div class="card card--parchment">
+      <%= form_for(resource, as: resource_name, url: registration_path(resource_name)) do |f| %>
+        <%= render "devise/shared/error_messages", resource: resource %>
+
+        <div class="form-group">
+          <%= f.label :email, "Email" %>
+          <%= f.email_field :email, autofocus: true, autocomplete: "email", placeholder: "your@email.com" %>
+        </div>
+
+        <div class="form-group">
+          <%= f.label :password, "Password" %>
+          <% if @minimum_password_length %>
+            <span style="font-size: 0.78rem; color: var(--text-light);">(<%= @minimum_password_length %> characters minimum)</span>
+          <% end %>
+          <%= f.password_field :password, autocomplete: "new-password", placeholder: "Create a password" %>
+        </div>
+
+        <div class="form-group">
+          <%= f.label :password_confirmation, "Confirm Password" %>
+          <%= f.password_field :password_confirmation, autocomplete: "new-password", placeholder: "Repeat your password" %>
+        </div>
+
+        <%= f.submit "Join the Adventure →", class: "btn btn--gold btn--lg", style: "width: 100%;" %>
+      <% end %>
+    </div>
+
+    <div style="text-align: center; margin-top: 1.25rem;">
+      <%= render "devise/shared/links" %>
+    </div>
+  </div>
+</div>

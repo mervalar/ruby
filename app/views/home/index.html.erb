@@ -1,0 +1,51 @@
+<% content_for :title, "Arcane Tales — Begin Your Legend" %>
+
+<section class="hero-section fade-in">
+  <div class="hero-emblem">⚔️</div>
+
+  <h1 class="hero-title">
+    Arcane <span>Tales</span>
+  </h1>
+
+  <p class="hero-subtitle">
+    A medieval RPG adventure — forge your legend, solve riddles, and conquer quests.
+  </p>
+
+  <div class="hero-divider"></div>
+
+  <% if user_signed_in? %>
+    <% if @characters.any? %>
+      <p style="font-family: var(--font-ui); font-size: 0.85rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-light);">Choose your hero</p>
+
+      <div class="character-select-list">
+        <% @characters.each do |char| %>
+          <%= link_to dashboard_character_path(char), class: "character-select-card" do %>
+            <div class="character-select-card__avatar">🧝</div>
+            <div class="character-select-card__name"><%= char.name %></div>
+            <div class="character-select-card__level">Level <%= char.level %> · <%= char.experience %> XP</div>
+          <% end %>
+        <% end %>
+      </div>
+
+      <div class="hero-actions mt-3">
+        <%= link_to "＋ New Character", new_character_path, class: "btn btn--ghost" %>
+        <% if current_user.master? %>
+          <%= link_to "⚔ War Room", admin_root_path, class: "btn btn--gold" %>
+        <% end %>
+      </div>
+    <% else %>
+      <div class="hero-actions">
+        <%= link_to "✦ Create Your First Hero", new_character_path, class: "btn btn--gold btn--lg" %>
+        <% if current_user.master? %>
+          <%= link_to "⚔ War Room", admin_root_path, class: "btn btn--primary btn--lg" %>
+        <% end %>
+      </div>
+    <% end %>
+
+  <% else %>
+    <div class="hero-actions">
+      <%= link_to "Begin Your Legend", new_user_registration_path, class: "btn btn--gold btn--lg" %>
+      <%= link_to "Continue Adventure", new_user_session_path, class: "btn btn--primary btn--lg" %>
+    </div>
+  <% end %>
+</section>

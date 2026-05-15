@@ -1,0 +1,39 @@
+<% content_for :title, "Manage Quests" %>
+
+<div class="flex-between mb-3">
+  <h1 style="font-family: var(--font-title); color: var(--brown);">🗺 Quests</h1>
+  <%= link_to "＋ New Quest", new_admin_quest_path, class: "btn btn--gold" %>
+</div>
+
+<table class="rpg-table">
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Steps</th>
+      <th>Status</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @quests.each do |quest| %>
+      <tr>
+        <td><strong><%= quest.name %></strong></td>
+        <td><%= quest.quest_steps.count %></td>
+        <td>
+          <% if quest.is_active %>
+            <span class="badge badge--green">Active</span>
+          <% else %>
+            <span class="badge badge--rose">Inactive</span>
+          <% end %>
+        </td>
+        <td>
+          <div class="btn-group">
+            <%= link_to "View", admin_quest_path(quest), class: "btn btn--ghost" %>
+            <%= link_to "Edit", edit_admin_quest_path(quest), class: "btn btn--ghost" %>
+            <%= link_to "Delete", admin_quest_path(quest), data: { turbo_method: :delete, turbo_confirm: "Delete quest?" }, class: "btn btn--danger" %>
+          </div>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

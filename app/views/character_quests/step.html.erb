@@ -1,0 +1,69 @@
+<% content_for :title, "Step #{@character_quest.current_step} — #{@character_quest.quest.name}" %>
+
+<div class="page-container--narrow fade-in" style="padding-top: 3rem;">
+  <p style="font-family: var(--font-ui); font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); text-align: center; margin-bottom: 0.5rem;">
+    <%= @character_quest.quest.name %>
+  </p>
+
+  <div class="quest-step">
+    <div class="quest-step__number">
+      Step <%= @character_quest.current_step %> of <%= @character_quest.quest.quest_steps.count %>
+    </div>
+
+    <p class="quest-step__description"><%= @current_step.description %></p>
+
+    <div class="section-divider">Choose your path</div>
+
+    <!-- Option 1: Answer the riddle -->
+    <% if @riddle %>
+      <div class="card card--parchment mb-3">
+        <h3 style="font-family: var(--font-title); font-size: 1rem; color: var(--brown); margin-bottom: 1rem;">
+          🔮 Riddle of the Sage
+        </h3>
+        <p style="font-size: 1.05rem; color: var(--text-dark); margin-bottom: 1.25rem; font-style: italic;">
+          "<%= @riddle.question %>"
+        </p>
+
+        <div class="riddle-options">
+          <% @riddle.riddle_answers.each do |answer| %>
+            <%= button_to answer.answer_text,
+                answer_riddle_character_quest_path(@character_quest),
+                method: :post,
+                params: { riddle_answer_id: answer.id },
+                class: "riddle-option" %>
+          <% end %>
+        </div>
+      </div>
+    <% end %>
+
+    <!-- Option 2: Fight the NPC -->
+    <% if @npc %>
+      <div class="card card--combat">
+        <div class="flex-between">
+          <div>
+            <h3 style="font-family: var(--font-title); color: var(--burgundy); margin-bottom: 0.25rem;">
+              ⚔ <%= @npc.name %>
+            </h3>
+            <p style="font-size: 0.9rem; color: var(--text-mid);"><%= @npc.description %></p>
+            <div style="margin-top: 0.75rem; display: flex; gap: 1rem;">
+              <span style="font-family: var(--font-ui); font-size: 0.82rem; color: var(--text-light);">❤ <%= @npc.hp %> HP</span>
+              <span style="font-family: var(--font-ui); font-size: 0.82rem; color: var(--text-light);">⚔ <%= @npc.strength %> STR</span>
+            </div>
+          </div>
+          <% if @npc.avatar_url.present? %>
+            <img src="<%= @npc.avatar_url %>" alt="<%= @npc.name %>" style="width: 64px; height: 64px; border-radius: 50%; object-fit: cover;">
+          <% else %>
+            <div style="font-size: 2.5rem;">👹</div>
+          <% end %>
+        </div>
+        <div class="mt-2">
+          <%= link_to "⚔ Fight #{@npc.name}", combat_path(id: @character_quest.id, npc_id: @npc.id), class: "btn btn--rose" %>
+        </div>
+      </div>
+    <% end %>
+
+    <% unless @riddle || @npc %>
+      <%= button_to "Complete Step →", complete_step_character_quest_path(@character_quest), method: :post, class: "btn btn--gold btn--lg" %>
+    <% end %>
+  </div>
+</div>

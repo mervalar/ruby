@@ -1,0 +1,34 @@
+<% content_for :title, "Create Your Hero" %>
+
+<div class="page-container--narrow fade-in">
+  <div class="page-header">
+    <p class="page-header__eyebrow">Character Creation</p>
+    <h1 class="page-header__title">Forge Your Legend</h1>
+    <p class="page-header__subtitle">Your hero begins at Level 1 with 10 HP, 10 Strength, and 10 bonus points to distribute.</p>
+    <div class="page-header__divider"></div>
+  </div>
+
+  <div class="card card--parchment">
+    <%= form_with model: @character, url: characters_path do |f| %>
+      <div class="form-group">
+        <%= f.label :name, "Hero Name" %>
+        <%= f.text_field :name, placeholder: "Enter your hero's name..." %>
+        <% @character.errors[:name].each do |msg| %>
+          <p style="color: var(--burgundy); font-size: 0.85rem; margin-top: 0.3rem;"><%= msg %></p>
+        <% end %>
+      </div>
+
+      <div style="background: var(--lavender-light); border-radius: var(--radius-sm); padding: 1rem; margin-bottom: 1.25rem;">
+        <p style="font-family: var(--font-ui); font-size: 0.82rem; color: var(--text-mid);">
+          ✦ Starting stats: <strong>Level 1</strong> · <strong>10 HP</strong> · <strong>10 Strength</strong><br>
+          You will be able to distribute 10 bonus points after creation.
+        </p>
+      </div>
+
+      <div class="btn-group">
+        <%= f.submit "✦ Create Hero", class: "btn btn--gold btn--lg" %>
+        <%= link_to "Cancel", root_path, class: "btn btn--ghost" %>
+      </div>
+    <% end %>
+  </div>
+</div>

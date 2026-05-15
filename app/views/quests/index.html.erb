@@ -1,0 +1,56 @@
+<% content_for :title, "Quests" %>
+
+<div class="page-container fade-in">
+  <div class="page-header">
+    <p class="page-header__eyebrow">Adventure Awaits</p>
+    <h1 class="page-header__title">Available Quests</h1>
+    <p class="page-header__subtitle">Choose your next adventure, <strong><%= @character.name %></strong>.</p>
+    <div class="page-header__divider"></div>
+  </div>
+
+  <!-- In progress -->
+  <% in_progress = @character_quests.find { |cq| cq.status == "in_progress" } %>
+  <% if in_progress %>
+    <div class="card card--quest mb-3" style="border-left-color: var(--sage);">
+      <div class="flex-between">
+        <div>
+          <p class="card__subtitle">⚑ Current Quest</p>
+          <h3 class="card__title"><%= in_progress.quest.name %></h3>
+          <p style="font-size: 0.9rem; color: var(--text-mid);">Step <%= in_progress.current_step %> of <%= in_progress.quest.quest_steps.count %></p>
+        </div>
+        <%= link_to "▶ Continue", step_character_quest_path(in_progress), class: "btn btn--primary" %>
+      </div>
+    </div>
+  <% end %>
+
+  <!-- All quests -->
+  <% completed_ids = @character_quests.select { |cq| cq.status == "completed" }.map { |cq| cq.quest_id } %>
+
+  <% if @quests.any? %>
+    <div class="grid-3">
+      <% @quests.each do |quest| %>
+        <% done = completed_ids.include?(quest.id) %>
+        <% active = in_progress&.quest_id == quest.id %>
+        <div class="card <%= active ? 'card--quest' : '' %>">
+          <p style="font-size: 1.8rem; margin-bottom: 0.5rem;">🗺</p>
+          <h3 class="card__title"><%= quest.name %></h3>
+          <p style="font-size: 0.93rem; color: var(--text-mid); margin: 0.5rem 0 1rem;"><%= truncate(quest.description, length: 100) %></p>
+          <p style="font-family: var(--font-ui); font-size: 0.78rem; color: var(--text-light); margin-bottom: 1rem;">
+            <%= quest.quest_steps.count %> steps
+          </p>
+          <% if done %>
+            <span class="badge badge--green">✓ Completed</span>
+          <% elsif active %>
+            <%= link_to "▶ Continue", step_character_quest_path(in_progress), class: "btn btn--primary" %>
+          <% else %>
+            <%= button_to "⚑ Start Quest", start_quest_path(quest, character_id: @character.id), method: :post, class: "btn btn--gold" %>
+          <% end %>
+        </div>
+      <% end %>
+    </div>
+  <% else %>
+    <div class="card text-center" style="padding: 3rem;">
+      <p style="color: var(--text-light);">No quests available yet. Ask the Game Master to create some!</p>
+    </div>
+  <% end %>
+</div>

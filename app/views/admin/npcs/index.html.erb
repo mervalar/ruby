@@ -1,0 +1,45 @@
+<% content_for :title, "Manage NPCs" %>
+
+<div class="flex-between mb-3">
+  <h1 style="font-family: var(--font-title); color: var(--brown);">👹 NPCs</h1>
+  <%= link_to "＋ New NPC", new_admin_npc_path, class: "btn btn--gold" %>
+</div>
+
+<table class="rpg-table">
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>HP</th>
+      <th>Strength</th>
+      <th>Quest Step</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @npcs.each do |npc| %>
+      <tr>
+        <td>
+          <div style="display: flex; align-items: center; gap: 0.5rem;">
+            <% if npc.avatar_url.present? %>
+              <img src="<%= npc.avatar_url %>" style="width: 32px; height: 32px; border-radius: 50%; object-fit: cover;">
+            <% else %>
+              <span>👹</span>
+            <% end %>
+            <strong><%= npc.name %></strong>
+          </div>
+        </td>
+        <td><%= npc.hp %></td>
+        <td><%= npc.strength %></td>
+        <td style="color: var(--text-light); font-size: 0.88rem;">
+          <%= npc.quest_step ? "Step #{npc.quest_step.order_number} of #{npc.quest_step.quest.name}" : "—" %>
+        </td>
+        <td>
+          <div class="btn-group">
+            <%= link_to "Edit", edit_admin_npc_path(npc), class: "btn btn--ghost" %>
+            <%= link_to "Delete", admin_npc_path(npc), data: { turbo_method: :delete, turbo_confirm: "Delete NPC?" }, class: "btn btn--danger" %>
+          </div>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

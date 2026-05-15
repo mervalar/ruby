@@ -1,0 +1,29 @@
+<% content_for :title, "Edit Riddle" %>
+<h1 style="font-family: var(--font-title); color: var(--brown); margin-bottom: 1.5rem;">✏ Edit Riddle</h1>
+
+<div class="card" style="max-width: 580px;">
+  <%= form_with model: [:admin, @quest_step, @riddle] do |f| %>
+    <div class="form-group">
+      <%= f.label :question, "Riddle Question" %>
+      <%= f.text_area :question %>
+    </div>
+
+    <div class="section-divider">Answers</div>
+
+    <%= f.fields_for :riddle_answers do |af| %>
+      <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.75rem;">
+        <%= af.text_field :answer_text %>
+        <div style="display: flex; align-items: center; gap: 0.3rem; white-space: nowrap;">
+          <%= af.check_box :is_correct %>
+          <%= af.label :is_correct, "Correct" %>
+        </div>
+        <%= af.hidden_field :_destroy %>
+      </div>
+    <% end %>
+
+    <div class="btn-group mt-2">
+      <%= f.submit "Update Riddle", class: "btn btn--gold" %>
+      <%= link_to "Cancel", admin_quest_path(@quest_step.quest), class: "btn btn--ghost" %>
+    </div>
+  <% end %>
+</div>

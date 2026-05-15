@@ -1,0 +1,68 @@
+<% content_for :title, "Combat — #{@npc.name}" %>
+
+<div class="page-container--narrow fade-in" style="padding-top: 2rem;">
+  <p style="font-family: var(--font-ui); font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--burgundy); text-align: center; margin-bottom: 1rem;">
+    ⚔ Battle
+  </p>
+
+  <!-- Arena -->
+  <div class="combat-arena">
+    <!-- Player -->
+    <div class="combat-fighter combat-fighter--player">
+      <div class="combat-fighter__avatar">🧝</div>
+      <div class="combat-fighter__name"><%= @character.name %></div>
+      <div style="margin: 0.5rem 0;">
+        <div class="stat-bar">
+          <% hp_pct = [(@combat["character_hp"].to_f / @character.total_hp * 100).round, 100].min %>
+          <div class="stat-bar__fill stat-bar__fill--hp" style="width: <%= hp_pct %>%;"></div>
+        </div>
+        <div style="font-family: var(--font-ui); font-size: 0.82rem; color: var(--text-light); margin-top: 0.25rem; text-align: center;">
+          ❤ <%= @combat["character_hp"] %> / <%= @character.total_hp %>
+        </div>
+      </div>
+      <div style="font-family: var(--font-ui); font-size: 0.82rem; color: var(--text-mid);">⚔ <%= @character.total_strength %> STR</div>
+    </div>
+
+    <div class="combat-vs">VS</div>
+
+    <!-- NPC -->
+    <div class="combat-fighter combat-fighter--enemy">
+      <div class="combat-fighter__avatar">
+        <% if @npc.avatar_url.present? %>
+          <img src="<%= @npc.avatar_url %>" alt="<%= @npc.name %>" style="width: 56px; height: 56px; border-radius: 50%; object-fit: cover;">
+        <% else %>
+          👹
+        <% end %>
+      </div>
+      <div class="combat-fighter__name"><%= @npc.name %></div>
+      <div style="margin: 0.5rem 0;">
+        <div class="stat-bar">
+          <% npc_hp_pct = [(@combat["npc_hp"].to_f / @npc.hp * 100).round, 100].min %>
+          <div class="stat-bar__fill stat-bar__fill--hp" style="width: <%= npc_hp_pct %>%;"></div>
+        </div>
+        <div style="font-family: var(--font-ui); font-size: 0.82rem; color: var(--text-light); margin-top: 0.25rem; text-align: center;">
+          ❤ <%= @combat["npc_hp"] %> / <%= @npc.hp %>
+        </div>
+      </div>
+      <div style="font-family: var(--font-ui); font-size: 0.82rem; color: var(--text-mid);">⚔ <%= @npc.strength %> STR</div>
+    </div>
+  </div>
+
+  <!-- Combat log -->
+  <% if @combat["log"]&.any? %>
+    <div class="combat-log mb-3">
+      <% @combat["log"].reverse_each do |entry| %>
+        <p><%= entry %></p>
+      <% end %>
+    </div>
+  <% end %>
+
+  <!-- Attack button -->
+  <div class="text-center">
+    <%= button_to "⚔ Attack!", attack_combat_path(id: @character_quest.id, npc_id: @npc.id),
+        method: :post, class: "btn btn--rose btn--lg" %>
+    <p style="margin-top: 0.75rem; font-size: 0.85rem; color: var(--text-light);">
+      You attack first. Each fighter deals their Strength value as damage.
+    </p>
+  </div>
+</div>

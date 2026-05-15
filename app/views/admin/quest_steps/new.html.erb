@@ -1,0 +1,24 @@
+<% content_for :title, "New Step" %>
+<h1 style="font-family: var(--font-title); color: var(--brown); margin-bottom: 0.5rem;">＋ Add Step</h1>
+<p style="color: var(--text-mid); margin-bottom: 1.5rem;">Quest: <strong><%= @quest.name %></strong></p>
+
+<div class="card" style="max-width: 560px;">
+  <%= form_with model: [:admin, @quest, @step] do |f| %>
+    <div class="form-group">
+      <%= f.label :order_number, "Step Number" %>
+      <%= f.number_field :order_number, min: 1, value: @quest.quest_steps.count + 1 %>
+    </div>
+    <div class="form-group">
+      <%= f.label :description, "Description / Story Text" %>
+      <%= f.text_area :description, placeholder: "Describe what happens at this step..." %>
+    </div>
+    <div class="form-group">
+      <%= f.label :xp_reward, "XP Reward" %>
+      <%= f.number_field :xp_reward, min: 0, value: 20 %>
+    </div>
+    <div class="btn-group">
+      <%= f.submit "Add Step", class: "btn btn--gold" %>
+      <%= link_to "Cancel", admin_quest_path(@quest), class: "btn btn--ghost" %>
+    </div>
+  <% end %>
+</div>

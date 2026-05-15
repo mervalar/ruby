@@ -1,0 +1,46 @@
+<% content_for :title, "Quest Complete!" %>
+
+<div class="page-container--narrow fade-in" style="text-align: center; padding-top: 4rem;">
+  <div style="font-size: 4rem; margin-bottom: 1rem; animation: float 3s ease-in-out infinite;">🏆</div>
+
+  <h1 style="font-family: var(--font-title); font-size: 2.5rem; color: var(--brown); margin-bottom: 0.5rem;">
+    Quest Complete!
+  </h1>
+  <p style="color: var(--text-mid); font-size: 1.1rem; margin-bottom: 2rem;">
+    <%= @character.name %> has triumphed! +200 XP earned.
+  </p>
+
+  <% if @reward_item %>
+    <div class="card" style="display: inline-block; padding: 2rem; margin-bottom: 2rem; max-width: 320px;">
+      <p style="font-family: var(--font-ui); font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.75rem;">
+        Reward Unlocked
+      </p>
+      <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">
+        <% case @reward_item.item_type
+           when "hat"    then %>👑
+        <% when "weapon" then %>⚔️
+        <% when "shield" then %>🛡️
+        <% end %>
+      </div>
+      <h3 style="font-family: var(--font-title); font-size: 1.2rem; color: var(--brown);"><%= @reward_item.name %></h3>
+      <p style="font-size: 0.9rem; color: var(--text-mid); margin: 0.5rem 0;"><%= @reward_item.description %></p>
+      <div style="display: flex; gap: 0.5rem; justify-content: center; flex-wrap: wrap; margin-top: 0.75rem;">
+        <% if @reward_item.hp_bonus != 0 %>
+          <span class="badge badge--rose">❤ <%= @reward_item.hp_bonus > 0 ? '+' : '' %><%= @reward_item.hp_bonus %> HP</span>
+        <% end %>
+        <% if @reward_item.strength_bonus != 0 %>
+          <span class="badge badge--gold">⚔ <%= @reward_item.strength_bonus > 0 ? '+' : '' %><%= @reward_item.strength_bonus %> STR</span>
+        <% end %>
+        <% if @reward_item.xp_bonus != 0 %>
+          <span class="badge badge--purple">✨ +<%= @reward_item.xp_bonus %>% XP</span>
+        <% end %>
+      </div>
+      <p style="font-family: var(--font-ui); font-size: 0.78rem; color: var(--text-light); margin-top: 0.75rem;">Added to your inventory!</p>
+    </div>
+  <% end %>
+
+  <div class="btn-group" style="justify-content: center;">
+    <%= link_to "Return to Dashboard", dashboard_character_path(@character), class: "btn btn--primary btn--lg" %>
+    <%= link_to "Browse More Quests", quests_path(character_id: @character.id), class: "btn btn--ghost" %>
+  </div>
+</div>

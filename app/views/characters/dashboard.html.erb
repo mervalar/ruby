@@ -1,0 +1,115 @@
+<% content_for :title, "#{@character.name} — Dashboard" %>
+
+<div class="page-container fade-in">
+  <!-- Character header -->
+  <div style="display: grid; grid-template-columns: auto 1fr; gap: 2rem; align-items: start; margin-bottom: 2.5rem; background: white; border: 1px solid var(--beige); border-radius: var(--radius-lg); padding: 2rem; box-shadow: var(--shadow-card);">
+    <div style="text-align: center;">
+      <div style="font-size: 4rem; margin-bottom: 0.25rem;">🧝</div>
+      <span class="badge badge--gold">Level <%= @character.level %></span>
+    </div>
+
+    <div>
+      <h1 style="font-family: var(--font-title); font-size: 1.9rem; color: var(--brown); margin-bottom: 0.25rem;"><%= @character.name %></h1>
+      <p style="color: var(--text-light); font-family: var(--font-ui); font-size: 0.85rem; margin-bottom: 1.25rem;">Hero of the Realm</p>
+
+      <!-- XP Bar -->
+      <div style="margin-bottom: 1rem;">
+        <div style="display: flex; justify-content: space-between; font-family: var(--font-ui); font-size: 0.78rem; color: var(--text-light); margin-bottom: 0.25rem;">
+          <span>Experience</span>
+          <span><%= @character.experience %> / <%= @character.xp_to_next_level %> XP</span>
+        </div>
+        <div class="stat-bar">
+          <div class="stat-bar__fill stat-bar__fill--xp" style="width: <%= [(@character.experience.to_f / @character.xp_to_next_level * 100).round, 100].min %>%;"></div>
+        </div>
+      </div>
+
+      <!-- Stat grid -->
+      <div class="grid-4">
+        <div class="stat-card">
+          <div class="stat-card__label">❤ HP</div>
+          <div class="stat-card__value"><%= @character.total_hp %></div>
+          <div class="stat-card__sub">base <%= @character.hp %></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card__label">⚔ Strength</div>
+          <div class="stat-card__value"><%= @character.total_strength %></div>
+          <div class="stat-card__sub">base <%= @character.strength %></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card__label">✨ XP Bonus</div>
+          <div class="stat-card__value" style="font-size: 1.3rem;">×<%= @character.xp_multiplier.round(2) %></div>
+          <div class="stat-card__sub">multiplier</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card__label">🛡 Quests</div>
+          <div class="stat-card__value" style="font-size: 1.3rem;"><%= @character.character_quests.where(status: "completed").count %></div>
+          <div class="stat-card__sub">completed</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <!-- Active quest -->
+    <div>
+      <div class="section-divider">Current Quest</div>
+      <% if @active_quest %>
+        <div class="card card--quest">
+          <p class="card__subtitle mb-1">In Progress</p>
+          <h3 class="card__title"><%= @active_quest.quest.name %></h3>
+          <p style="font-size: 0.9rem; color: var(--text-mid); margin: 0.5rem 0;">
+            Step <%= @active_quest.current_step %> of <%= @active_quest.quest.quest_steps.count %>
+          </p>
+          <%= link_to "▶ Continue Quest", step_character_quest_path(@active_quest), class: "btn btn--primary mt-2" %>
+        </div>
+      <% else %>
+        <div class="card" style="text-align: center; padding: 2rem;">
+          <p style="color: var(--text-light); margin-bottom: 1rem;">No active quest. Choose one to begin!</p>
+          <%= link_to "⚑ Browse Quests", quests_path(character_id: @character.id), class: "btn btn--gold" %>
+        </div>
+      <% end %>
+    </div>
+
+    <!-- Quick actions -->
+    <div>
+      <div class="section-divider">Actions</div>
+      <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+        <%= link_to "🎒 Manage Inventory", inventory_path(@character), class: "btn btn--ghost" %>
+        <%= link_to "⚑ All Quests", quests_path(character_id: @character.id), class: "btn btn--ghost" %>
+        <%= link_to "✏ Edit Character", edit_character_path(@character), class: "btn btn--ghost" %>
+      </div>
+    </div>
+  </div>
+
+  <!-- Equipped items -->
+  <div class="section-divider mt-4">Equipped Items</div>
+  <div class="grid-3">
+    <div class="equip-slot <%= @character.hat_item ? 'equip-slot--filled' : '' %>">
+      <div class="equip-slot__icon">👑</div>
+      <div class="equip-slot__label">Hat</div>
+      <% if @character.hat_item %>
+        <div class="equip-slot__name"><%= @character.hat_item.name %></div>
+      <% else %>
+        <div style="font-size: 0.82rem; color: var(--text-light);">Empty slot</div>
+      <% end %>
+    </div>
+    <div class="equip-slot <%= @character.weapon_item ? 'equip-slot--filled' : '' %>">
+      <div class="equip-slot__icon">⚔️</div>
+      <div class="equip-slot__label">Weapon</div>
+      <% if @character.weapon_item %>
+        <div class="equip-slot__name"><%= @character.weapon_item.name %></div>
+      <% else %>
+        <div style="font-size: 0.82rem; color: var(--text-light);">Empty slot</div>
+      <% end %>
+    </div>
+    <div class="equip-slot <%= @character.shield_item ? 'equip-slot--filled' : '' %>">
+      <div class="equip-slot__icon">🛡️</div>
+      <div class="equip-slot__label">Shield</div>
+      <% if @character.shield_item %>
+        <div class="equip-slot__name"><%= @character.shield_item.name %></div>
+      <% else %>
+        <div style="font-size: 0.82rem; color: var(--text-light);">Empty slot</div>
+      <% end %>
+    </div>
+  </div>
+</div>

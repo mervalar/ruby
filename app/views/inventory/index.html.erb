@@ -1,0 +1,75 @@
+<% content_for :title, "#{@character.name}'s Inventory" %>
+
+<div class="page-container fade-in">
+  <div class="flex-between mb-3">
+    <div class="page-header" style="text-align: left; margin-bottom: 0;">
+      <p class="page-header__eyebrow">Inventory</p>
+      <h1 class="page-header__title"><%= @character.name %>'s Chest</h1>
+    </div>
+    <%= link_to "← Dashboard", dashboard_character_path(@character), class: "btn btn--ghost" %>
+  </div>
+
+  <!-- Equipped slots -->
+  <div class="section-divider">Currently Equipped</div>
+  <div class="grid-3 mb-4">
+    <div class="equip-slot <%= @character.hat_item ? 'equip-slot--filled' : '' %>">
+      <div class="equip-slot__icon">👑</div>
+      <div class="equip-slot__label">Hat</div>
+      <% if @character.hat_item %>
+        <div class="equip-slot__name"><%= @character.hat_item.name %></div>
+        <%= button_to "Unequip", unequip_character_path(@character, slot: "hat"), method: :patch, class: "btn btn--ghost" %>
+      <% else %>
+        <div style="font-size: 0.82rem; color: var(--text-light);">Empty</div>
+      <% end %>
+    </div>
+    <div class="equip-slot <%= @character.weapon_item ? 'equip-slot--filled' : '' %>">
+      <div class="equip-slot__icon">⚔️</div>
+      <div class="equip-slot__label">Weapon</div>
+      <% if @character.weapon_item %>
+        <div class="equip-slot__name"><%= @character.weapon_item.name %></div>
+        <%= button_to "Unequip", unequip_character_path(@character, slot: "weapon"), method: :patch, class: "btn btn--ghost" %>
+      <% else %>
+        <div style="font-size: 0.82rem; color: var(--text-light);">Empty</div>
+      <% end %>
+    </div>
+    <div class="equip-slot <%= @character.shield_item ? 'equip-slot--filled' : '' %>">
+      <div class="equip-slot__icon">🛡️</div>
+      <div class="equip-slot__label">Shield</div>
+      <% if @character.shield_item %>
+        <div class="equip-slot__name"><%= @character.shield_item.name %></div>
+        <%= button_to "Unequip", unequip_character_path(@character, slot: "shield"), method: :patch, class: "btn btn--ghost" %>
+      <% else %>
+        <div style="font-size: 0.82rem; color: var(--text-light);">Empty</div>
+      <% end %>
+    </div>
+  </div>
+
+  <!-- Inventory sections -->
+  <% [["👑 Hats", @hats, "hat"], ["⚔ Weapons", @weapons, "weapon"], ["🛡 Shields", @shields, "shield"]].each do |title, items, slot| %>
+    <div class="section-divider"><%= title %></div>
+    <% if items.any? %>
+      <div class="grid-3 mb-3">
+        <% items.each do |ci| %>
+          <div class="card">
+            <h3 class="card__title"><%= ci.equipment.name %></h3>
+            <p style="font-size: 0.9rem; color: var(--text-mid); margin: 0.5rem 0;"><%= ci.equipment.description %></p>
+            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.75rem;">
+              <% if ci.equipment.hp_bonus != 0 %>
+                <span class="badge badge--rose">❤ <%= ci.equipment.hp_bonus > 0 ? '+' : '' %><%= ci.equipment.hp_bonus %></span>
+              <% end %>
+              <% if ci.equipment.strength_bonus != 0 %>
+                <span class="badge badge--gold">⚔ <%= ci.equipment.strength_bonus > 0 ? '+' : '' %><%= ci.equipment.strength_bonus %></span>
+              <% end %>
+              <% if ci.equipment.xp_bonus != 0 %>
+                <span class="badge badge--purple">✨ +<%= ci.equipment.xp_bonus %>% XP</span>
+              <% end %>
+            </div>
+            <%= button_to "Equip", equip_character_path(@character, slot: slot, equipment_id: ci.equipment_id), method: :patch, class: "btn btn--primary" %>
+          </div>
+        <% end %>
+      </div>
+    <% else %>
+      <p style="color: var(--text-light); font-size: 0.9rem; margin-bottom: 1.5rem;">None in inventory.</p>
+    <% end %>
+  <% end %>
+</div>

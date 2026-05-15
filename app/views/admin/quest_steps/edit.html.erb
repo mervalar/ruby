@@ -1,0 +1,23 @@
+<% content_for :title, "Edit Step" %>
+<h1 style="font-family: var(--font-title); color: var(--brown); margin-bottom: 1.5rem;">✏ Edit Step</h1>
+
+<div class="card" style="max-width: 560px;">
+  <%= form_with model: [:admin, @quest, @step] do |f| %>
+    <div class="form-group">
+      <%= f.label :order_number, "Step Number" %>
+      <%= f.number_field :order_number, min: 1 %>
+    </div>
+    <div class="form-group">
+      <%= f.label :description, "Description / Story Text" %>
+      <%= f.text_area :description %>
+    </div>
+    <div class="form-group">
+      <%= f.label :xp_reward, "XP Reward" %>
+      <%= f.number_field :xp_reward, min: 0 %>
+    </div>
+    <div class="btn-group">
+      <%= f.submit "Save Step", class: "btn btn--gold" %>
+      <%= link_to "Cancel", admin_quest_path(@quest), class: "btn btn--ghost" %>
+    </div>
+  <% end %>
+</div>
